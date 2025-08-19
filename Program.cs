@@ -9,8 +9,9 @@ var samples = new[] {
 
 var traditional = new DiscountCalculator();
 var simple = new SimpleRulesCalculator();
+var nrules = new NRulesCalculator();
 
-Console.WriteLine("=== Traditional vs Simple Rules Comparison ===\n");
+Console.WriteLine("=== Three Approaches Comparison ===\n");
 
 foreach (var sample in samples)
 {
@@ -19,10 +20,16 @@ foreach (var sample in samples)
 
 	var traditionalDiscount = traditional.Calculate(sample.Order);
 	var simpleDiscount = simple.Calculate(sample.Order);
+	var nrulesDiscount = nrules.Calculate(sample.Order);
 
-	Console.WriteLine($"Traditional: {traditionalDiscount:C} | Simple Rules: {simpleDiscount:C}");
-	Console.WriteLine(new string('-', 40));
+	Console.WriteLine($"Traditional (if-else): {traditionalDiscount:C}");
+	Console.WriteLine($"Simple Rules (LINQ):   {simpleDiscount:C}");
+	Console.WriteLine($"NRules-style (Facts):  {nrulesDiscount:C}");
+	Console.WriteLine(new string('-', 50));
 }
 
-Console.WriteLine("\n💡 Key Takeaway:");
-Console.WriteLine("Sometimes simple is better than over-engineered!");
+Console.WriteLine("\n🎯 Summary:");
+Console.WriteLine("• Traditional: Simple but becomes complex with more rules");
+Console.WriteLine("• LINQ Rules: Clean and functional approach");
+Console.WriteLine("• NRules-style: Good for complex rule interactions");
+Console.WriteLine("\n💡 Choose based on complexity and maintainability needs!");
